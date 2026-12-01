@@ -12,7 +12,10 @@
 [CmdletBinding()]
 param(
     [string]$Repo = 'ODY92/windows-free-quota',
-    [string]$Ref = 'main'
+    [string]$Ref = 'main',
+    [switch]$SkipWarp,
+    [switch]$WarpOnly,
+    [switch]$NoTasks
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,10 +39,11 @@ if (-not (Test-Admin)) {
         exit 1
     }
     Write-Host 'Demande des droits administrateur...' -ForegroundColor Cyan
-    $proc = Start-Process -FilePath 'powershell.exe' -Verb RunAs -PassThru -Wait -ArgumentList @(
-        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$self`"",
-        '-Repo', $Repo, '-Ref', $Ref
-    )
+    $forward = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$self`"", '-Repo', $Repo, '-Ref', $Ref)
+    if ($SkipWarp) { $forward += '-SkipWarp' }
+    if ($WarpOnly) { $forward += '-WarpOnly' }
+    if ($NoTasks) { $forward += '-NoTasks' }
+    $proc = Start-Process -FilePath 'powershell.exe' -Verb RunAs -PassThru -Wait -ArgumentList $forward
     exit $proc.ExitCode
 }
 
@@ -74,7 +78,11 @@ try {
     Copy-Item -Path (Join-Path $inner.FullName '*') -Destination $AppDir -Recurse -Force
 
     Write-Host '[3/3] Installation des composants...' -ForegroundColor Cyan
-    & (Join-Path $AppDir 'setup.ps1') -RepoUrl "https://github.com/$Repo"
+    $setupArgs = @{ RepoUrl = "https://github.com/$Repo" }
+    if ($SkipWarp) { $setupArgs['SkipWarp'] = $true }
+    if ($WarpOnly) { $setupArgs['WarpOnly'] = $true }
+    if ($NoTasks) { $setupArgs['NoTasks'] = $true }
+    & (Join-Path $AppDir 'setup.ps1') @setupArgs
 } finally {
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }
 }

@@ -37,15 +37,23 @@ Le bridge doit rester lancé : les tâches s'en chargent à chaque ouverture de 
 
 ### Options
 
+Les options se passent à `install.ps1` et sont transmises à `setup.ps1` :
+
 ```powershell
 # sans WARP : une seule sortie, l'IP de la machine
-.\install.ps1            # puis, dans setup.ps1 : -SkipWarp
+.\install.ps1 -SkipWarp
 
-# garder le trafic derrière WARP uniquement (pas de sortie en direct)
-.\setup.ps1 -WarpOnly
+# garder le trafic derrière WARP uniquement (aucune sortie en direct)
+.\install.ps1 -WarpOnly
 
 # ne pas créer les tâches planifiées
-.\setup.ps1 -NoTasks
+.\install.ps1 -NoTasks
+```
+
+Avec la commande en une ligne, ajoute l'option après `-File` :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ODY92/windows-free-quota/main/install.ps1 -OutFile $env:TEMP\ofq-install.ps1; & $env:TEMP\ofq-install.ps1 -WarpOnly"
 ```
 
 ### Désinstallation
