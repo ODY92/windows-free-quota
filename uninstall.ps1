@@ -37,6 +37,7 @@ foreach ($pair in @(@{ File = 'bridge.pid'; Label = 'bridge' }, @{ File = 'gost.
 
 # Config: drop only our provider block, keep everything else.
 $cfgPath = Join-Path (Join-Path $env:USERPROFILE '.config\opencode') 'opencode.json'
+$agentsPath = Join-Path (Join-Path $env:USERPROFILE '.config\opencode') 'AGENTS.md'
 if (Test-Path -LiteralPath $cfgPath) {
     $bak = "$cfgPath.bak." + (Get-Date -Format 'yyyyMMdd-HHmmss')
     Copy-Item -LiteralPath $cfgPath -Destination $bak -Force
@@ -47,11 +48,20 @@ if (Test-Path -LiteralPath $cfgPath) {
                 $doc.$key.PSObject.Properties.Remove('free-bridge')
             }
         }
-        [System.IO.File]::WriteAllText($cfgPath, ($doc | ConvertTo-Json -Depth 100), (New-Object System.Text.UTF8Encoding($false)))
+        if (@($doc.PSObject.Properties.Name) -contains 'instructions') {
+            $kept = @($doc.instructions | Where-Object { $_ -ne $agentsPath })
+            $doc.instructions = $kept
+        }
+        [System.IO.File]::WriteAllText($cfgPath, (ConvertTo-ConfigJson $doc), (New-Object System.Text.UTF8Encoding($false)))
         Write-Host "   provider 'free-bridge' retire de opencode.json (sauvegarde $(Split-Path -Leaf $bak))"
     } catch {
         Write-Host "   opencode.json illisible, non modifie. Sauvegarde: $bak"
     }
+}
+
+if (Test-Path -LiteralPath $agentsPath) {
+    Remove-Item -LiteralPath $agentsPath -Force -ErrorAction SilentlyContinue
+    Write-Host "   AGENTS.md retire de $agentsPath"
 }
 
 if ($RemoveTools) {

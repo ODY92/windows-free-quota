@@ -13,6 +13,7 @@ param(
     [switch]$SkipWarp,
     [switch]$WarpOnly,
     [switch]$NoTasks,
+    [switch]$NoAgents,
     [string]$RepoUrl = ''
 )
 
@@ -241,7 +242,33 @@ if (-not (@($doc.PSObject.Properties.Name) -contains $key)) {
 }
 $doc.$key | Add-Member -NotePropertyName 'free-bridge' -NotePropertyValue $provider -Force
 
-$json = $doc | ConvertTo-Json -Depth 100
+# --- prompt systeme, charge automatiquement au demarrage de chaque session ---
+$agentsSrc = Join-Path $SourceDir 'config\AGENTS.md'
+$agentsDst = Join-Path $cfgDir 'AGENTS.md'
+if ($NoAgents) {
+    Warn 'AGENTS.md non installe (-NoAgents)'
+} elseif (Test-Path -LiteralPath $agentsSrc) {
+    if (Test-Path -LiteralPath $agentsDst) {
+        $bakA = "$agentsDst.bak." + (Get-Date -Format 'yyyyMMdd-HHmmss')
+        Copy-Item -LiteralPath $agentsDst -Destination $bakA -Force
+        Ok "AGENTS.md existant sauvegarde en $(Split-Path -Leaf $bakA)"
+    }
+    Copy-Item -LiteralPath $agentsSrc -Destination $agentsDst -Force
+    # AGENTS.md du dossier de config est deja decouvert par OpenCode ;
+    # `instructions` l'ajoute explicitement pour qu'il soit charge partout,
+    # y compris dans un projet qui a son propre AGENTS.md.
+    $current = @()
+    if (@($doc.PSObject.Properties.Name) -contains 'instructions') { $current = @($doc.instructions) }
+    if (-not ($current -contains $agentsDst)) { $current += $agentsDst }
+    if (@($doc.PSObject.Properties.Name) -contains 'instructions') {
+        $doc.instructions = $current
+    } else {
+        $doc | Add-Member -NotePropertyName 'instructions' -NotePropertyValue $current
+    }
+    Ok "AGENTS.md installe et declare dans 'instructions'"
+}
+
+$json = ConvertTo-ConfigJson $doc
 [System.IO.File]::WriteAllText($cfgPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 Ok "provider 'free-bridge' ecrit sous '$key' (10 modeles, baseURL $BridgeUrl/v1)"
 

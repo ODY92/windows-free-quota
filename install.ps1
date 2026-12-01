@@ -15,7 +15,8 @@ param(
     [string]$Ref = 'main',
     [switch]$SkipWarp,
     [switch]$WarpOnly,
-    [switch]$NoTasks
+    [switch]$NoTasks,
+    [switch]$NoAgents
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,6 +44,7 @@ if (-not (Test-Admin)) {
     if ($SkipWarp) { $forward += '-SkipWarp' }
     if ($WarpOnly) { $forward += '-WarpOnly' }
     if ($NoTasks) { $forward += '-NoTasks' }
+    if ($NoAgents) { $forward += '-NoAgents' }
     $proc = Start-Process -FilePath 'powershell.exe' -Verb RunAs -PassThru -Wait -ArgumentList $forward
     exit $proc.ExitCode
 }
@@ -82,6 +84,7 @@ try {
     if ($SkipWarp) { $setupArgs['SkipWarp'] = $true }
     if ($WarpOnly) { $setupArgs['WarpOnly'] = $true }
     if ($NoTasks) { $setupArgs['NoTasks'] = $true }
+    if ($NoAgents) { $setupArgs['NoAgents'] = $true }
     & (Join-Path $AppDir 'setup.ps1') @setupArgs
 } finally {
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }

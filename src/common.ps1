@@ -16,6 +16,15 @@ $GostLog    = Join-Path $LogDir 'gost.log'
 $GostErr    = Join-Path $LogDir 'gost.err.log'
 $RotatorLog = Join-Path $StateDir 'rotator.log'
 
+# Windows PowerShell 5.1 writes a one-element array as a bare value, so
+# instructions:["x"] would become instructions:"x" and fail schema validation.
+# Put the brackets back for that key only.
+function ConvertTo-ConfigJson {
+    param($Document)
+    $json = $Document | ConvertTo-Json -Depth 100
+    return [regex]::Replace($json, '("instructions"\s*:\s*)"((?:[^"\\]|\\.)*)"', '$1["$2"]')
+}
+
 function Initialize-DataDirs {
     foreach ($d in @($BridgeDir, $StateDir, $LogDir)) {
         if (-not (Test-Path -LiteralPath $d)) {

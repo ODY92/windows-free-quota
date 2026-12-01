@@ -48,6 +48,9 @@ Les options se passent à `install.ps1` et sont transmises à `setup.ps1` :
 
 # ne pas créer les tâches planifiées
 .\install.ps1 -NoTasks
+
+# ne pas installer le prompt système AGENTS.md
+.\install.ps1 -NoAgents
 ```
 
 Avec la commande en une ligne, ajoute l'option après `-File` :
@@ -55,6 +58,25 @@ Avec la commande en une ligne, ajoute l'option après `-File` :
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ODY92/windows-free-quota/main/install.ps1 -OutFile $env:TEMP\ofq-install.ps1; & $env:TEMP\ofq-install.ps1 -WarpOnly"
 ```
+
+### Prompt système AGENTS.md
+
+L'installeur dépose `config/AGENTS.md` dans `~/.config/opencode/AGENTS.md` et
+l'ajoute au tableau `instructions` de `opencode.json`. OpenCode le charge donc au
+début de chaque session, dans tous les projets, même ceux qui ont leur propre
+`AGENTS.md`.
+
+C'est un prompt, pas un réglage : il décrit le style de réponse attendu (première
+ligne `[ody|gpt]`, tutoiement, pas de données de jeu inventées, statut honnête) et
+fait adopter au modèle le profil d'un développeur reverse engineering.
+
+- Un `AGENTS.md` déjà présent est sauvegardé en `.bak.<date>` avant remplacement.
+- Une entrée `instructions` déjà présente est conservée, la nouvelle est ajoutée.
+- `-NoAgents` saute l'étape ; `uninstall.ps1` retire le fichier et son entrée.
+
+Un prompt système n'est pas une garantie : le modèle peut n'en suivre qu'une
+partie, et il ne change rien au quota côté amont. Édite le fichier après
+installation si tu veux un autre comportement : il est relu à chaque session.
 
 ### Désinstallation
 
@@ -135,7 +157,10 @@ Mesuré le **2026-12-01** sur CachyOS, même architecture logicielle (bridge v2.
 Non vérifié, à contrôler chez toi :
 
 - **Aucune exécution de ce portage Windows.** Il n'y avait ni machine Windows ni
-  `pwsh` pour le tester : la syntaxe n'a pas été validée par un interpréteur.
+  `pwsh` Windows. Ce qui a été fait : analyse syntaxique des 7 scripts par le
+  parseur PowerShell 7.4.6 (0 erreur), 9 assertions de logique pure dans
+  `rotator.ps1 -SelfTest`, 8 assertions sur l'écriture du JSON de config.
+  Aucun test de bout en bout, aucun lancement réel.
 - `warp-cli mode proxy` sur le client Windows : la commande existe dans le CLI
   (vérifié sur le client Linux) et le script **échoue franchement** si le build
   Windows la refuse, au lieu de continuer à l'aveugle. Repli documenté dans le
@@ -157,6 +182,7 @@ src/rotator.ps1 surveillance + rotation gardée (-Once, -SelfTest)
 src/status.ps1  état lisible : processus, IP, pool, compteurs
 bridge/         bridge v2.4.0 (Bun), MIT, avec son package.json d'origine
 config/opencode-provider.json  bloc provider à fusionner dans opencode.json
+config/AGENTS.md              prompt système copié dans ~/.config/opencode/
 ```
 
 Tout ce qui est personnel vit **hors du dépôt**, dans
