@@ -1,0 +1,221 @@
+{
+  "name": "OpenCode Free Bridge",
+  "package": "@opencode/ai/providers/openai-compatible",
+  "env": [],
+  "settings": {
+    "baseURL": "http://127.0.0.1:20129/v1",
+    "apiKey": "public"
+  },
+  "models": {
+    "big-pickle": {
+      "modelID": "big-pickle",
+      "name": "Big Pickle",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "mimo-v2.6-flash-free": {
+      "modelID": "mimo-v2.6-flash-free",
+      "name": "Mimo Flash",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "deepseek-v4.1-flash-free": {
+      "modelID": "deepseek-v4.1-flash-free",
+      "name": "DeepSeek V4.1 Flash",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "iceman-free": {
+      "modelID": "iceman-free",
+      "name": "Iceman",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "beam-free": {
+      "modelID": "beam-free",
+      "name": "Beam",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "flint-40b-free": {
+      "modelID": "flint-40b-free",
+      "name": "Flint 40B",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "nemotron-3.5-super-vl-free": {
+      "modelID": "nemotron-3.5-super-vl-free",
+      "name": "Nemotron Super VL",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "nemotron-3.5-lightning-free": {
+      "modelID": "nemotron-3.5-lightning-free",
+      "name": "Nemotron Lightning",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "hy4-flash-free": {
+      "modelID": "hy4-flash-free",
+      "name": "HY4 Flash",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "seaglass-alpha-free": {
+      "modelID": "seaglass-alpha-free",
+      "name": "Seaglass Alpha",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "cost": {
+        "input": 0,
+        "output": 0
+      }
+    }
+  }
+}

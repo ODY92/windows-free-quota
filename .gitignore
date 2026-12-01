@@ -1,0 +1,11 @@
+# NEVER commit runtime state or personal proxy config
+bridge/identity.json
+bridge/proxy.json
+bridge/pool-health.json
+bridge/usage.json
+bridge/cache/
+state/
+logs/
+*.log
+*.zip
+*.bak.*
